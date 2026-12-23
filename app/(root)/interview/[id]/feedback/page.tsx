@@ -13,15 +13,14 @@ import Link from "next/link";
 const page = async ({ params }: RouteParams) => {
   const { id } = await params;
   const user = await getCurrentUser();
+  if (!user) redirect("/sign-in");
 
   const interview = await getInterviewsById(id);
   if (!interview) redirect("/");
   const feedback = await getFeedbackByInterviewId({
     interviewId: id,
-    userId: user?.id!,
+    userId: user.id,
   });
-
-  console.log("feedback", feedback);
 
   return (
     <>

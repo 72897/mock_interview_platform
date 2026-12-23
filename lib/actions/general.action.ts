@@ -1,6 +1,6 @@
 "use server";
 
-import { generateObject } from "ai";
+import { generateText, Output } from "ai";
 import { google } from "@ai-sdk/google";
 
 import { db } from "@/firebase/admin";
@@ -61,18 +61,17 @@ export async function createFeedback(params: CreateFeedbackParams) {
       .join("");
 
     const {
-      object: {
+      output: {
         totalScore,
         categoryScores,
         strengths,
         areasForImprovement,
         finalAssessment,
       },
-    } = await generateObject({
-      model: google("gemini-2.0-flash-001", {
-        structuredOutputs: false,
-      }),
-      schema: feedbackSchema,
+    } = await generateText({
+      model: google("gemini-3.6-flash"),
+      output: Output.object({ schema: feedbackSchema }),
+      providerOptions: { google: { structuredOutputs: false } },
       prompt: `
         You are an AI interviewer analyzing a mock interview. Your task is to evaluate the candidate based on structured categories. Be thorough and detailed in your analysis. Don't be lenient with the candidate. If there are mistakes or areas for improvement, point them out.
         Transcript:

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ReactNode } from "react";
 import { redirect } from "next/navigation";
-import { Facebook, Instagram, Linkedin, Twitter, Github } from "lucide-react";
+import { FaFacebook, FaGithub, FaInstagram, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { Separator } from "@/components/ui/separator";
 
 import {
@@ -128,19 +128,14 @@ const Layout = async ({ children }: { children: ReactNode }) => {
                 </Link>
               </li>
               <li>
-                <Link href="/interviews" className="hover:text-primary">
-                  My Interviews
+                <Link href="/interview" className="hover:text-primary">
+                  New Interview
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-primary">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-primary">
+                <a href="mailto:support@aitern.com" className="hover:text-primary">
                   Contact
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -151,38 +146,43 @@ const Layout = async ({ children }: { children: ReactNode }) => {
             <div className="flex gap-4">
               <Link
                 href="https://github.com"
+                aria-label="GitHub"
                 target="_blank"
                 className="hover:text-primary"
               >
-                <Github size={22} />
+                <FaGithub size={22} />
               </Link>
               <Link
                 href="https://twitter.com"
+                aria-label="X"
                 target="_blank"
                 className="hover:text-primary"
               >
-                <Twitter size={22} />
+                <FaXTwitter size={22} />
               </Link>
               <Link
                 href="https://instagram.com"
+                aria-label="Instagram"
                 target="_blank"
                 className="hover:text-primary"
               >
-                <Instagram size={22} />
+                <FaInstagram size={22} />
               </Link>
               <Link
                 href="https://linkedin.com"
+                aria-label="LinkedIn"
                 target="_blank"
                 className="hover:text-primary"
               >
-                <Linkedin size={22} />
+                <FaLinkedin size={22} />
               </Link>
               <Link
                 href="https://facebook.com"
+                aria-label="Facebook"
                 target="_blank"
                 className="hover:text-primary"
               >
-                <Facebook size={22} />
+                <FaFacebook size={22} />
               </Link>
             </div>
           </div>

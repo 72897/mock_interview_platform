@@ -14,6 +14,7 @@ const InterviewCard = async ({
   type,
   techstack,
   createdAt,
+  coverImage,
 }: InterviewCardProps) => {
   const feedback =
     userId && id
@@ -23,9 +24,8 @@ const InterviewCard = async ({
   //
   const normalizedType = /mix/gi.test(type) ? "Mixed" : type;
 
-  const formattedDate = dayjs(
-    feedback?.createdAt || createdAt || Date.now()
-  ).format("YYYY-MM-DD");
+  const date = feedback?.createdAt || createdAt;
+  const formattedDate = date ? dayjs(date).format("YYYY-MM-DD") : "---";
 
   return (
     <div className="card-border w-[360px]  max-sm:w-full min-h-96">
@@ -36,7 +36,7 @@ const InterviewCard = async ({
           </div>
 
           <Image
-            src={getRandomInterviewCover()}
+            src={coverImage || getRandomInterviewCover(id)}
             alt="cover image "
             width={90}
             height={90}
@@ -57,7 +57,7 @@ const InterviewCard = async ({
 
             <div className="flex flex-row gap-2 items-center">
               <Image src="/star.svg" alt="star" width={22} height={22} />
-              <p>{feedback?.totalScore || "---" / 100}</p>
+              <p>{feedback?.totalScore ?? "---"}/100</p>
             </div>
           </div>
 

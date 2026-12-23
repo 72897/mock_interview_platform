@@ -41,7 +41,10 @@ export const getTechLogos = async (techArray: string[]) => {
   return results;
 };
 
-export const getRandomInterviewCover = () => {
-  const randomIndex = Math.floor(Math.random() * interviewCovers.length);
+// With a seed (the interview id) the same interview always gets the same cover
+export const getRandomInterviewCover = (seed?: string) => {
+  const randomIndex = seed
+    ? [...seed].reduce((sum, char) => sum + char.charCodeAt(0), 0) % interviewCovers.length
+    : Math.floor(Math.random() * interviewCovers.length);
   return `/covers${interviewCovers[randomIndex]}`;
 };

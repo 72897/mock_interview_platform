@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { toast } from "sonner";
 import { vapi } from "@/lib/vapi.sdk";
 import { interviewer } from "@/constants";
 import { createFeedback } from "@/lib/actions/general.action";
@@ -32,11 +32,9 @@ const Agent = ({
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   const [callStatus, setCallStatus] = useState<CallStatus>(CallStatus.INACTIVE);
-  // Replace with actual call status
-  // Replace with actual speaking state
 
   const [messages, setMessages] = useState<SavedMessage[]>([]);
-  // Replace with actual messages
+  const finishedRef = useRef(false);
 
   useEffect(() => {
     const onCallStart = () => {
@@ -56,7 +54,13 @@ const Agent = ({
 
     const onSpeechStart = () => setIsSpeaking(true);
     const onSpeechEnd = () => setIsSpeaking(false);
-    const onError = (error: Error) => console.log("Error:", error);
+    const onError = (error: Error) => {
+      console.error("Voice call failed:", error);
+      toast.error("The voice call failed. Check your microphone and try again.");
+      setCallStatus((status) =>
+        status === CallStatus.CONNECTING ? CallStatus.INACTIVE : status
+      );
+    };
 
     vapi.on("call-start", onCallStart);
     vapi.on("call-end", onCallEnd);
@@ -76,47 +80,53 @@ const Agent = ({
   }, []);
 
   const handleGenerateFeedback = async (messages: SavedMessage[]) => {
-    console.log("Generating feedback here");
+    if (!interviewId || !userId || !messages.length) {
+      toast.error("Nothing was said, so there is no feedback for this interview.");
+      router.push("/");
+      return;
+    }
 
-    //Create a server action that Generate feedback and save it to the database
+    toast.info("Preparing your feedback. This takes a few seconds.");
 
     const { success, feedbackId: id } = await createFeedback({
-      interviewId: interviewId!,
-      userId: userId!,
+      interviewId,
+      userId,
       transcript: messages,
     });
     if (success && id) {
       router.push(`/interview/${interviewId}/feedback/`);
     } else {
-      console.log("Error saving feedback");
+      toast.error("Your feedback could not be saved. Please try the interview again.");
       router.push("/");
     }
   };
 
   useEffect(() => {
-    if (callStatus === CallStatus.FINISHED) {
+    if (callStatus === CallStatus.FINISHED && !finishedRef.current) {
+      finishedRef.current = true;
       if (type === "generate") {
         router.push("/");
       } else {
         handleGenerateFeedback(messages);
       }
     }
-  }, [messages, callStatus, type, userId]);
+    // The rest is read once, when the call ends
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [callStatus]);
 
   const workflowId = process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID;
-  // console.log("Workflow ID:", workflowId);
-  // console.log("User:", userName, userId);
-
-  if (!workflowId) {
-    alert("Workflow ID is missing. Check your .env.local file.");
-    return;
-  }
 
   const handleCall = async () => {
+    if (type === "generate" && !workflowId) {
+      toast.error("Voice calls are not set up yet: NEXT_PUBLIC_VAPI_WORKFLOW_ID is missing.");
+      return;
+    }
+
+    finishedRef.current = false;
     setCallStatus(CallStatus.CONNECTING);
 
     if (type === "generate") {
-      await vapi.start(workflowId, {
+      await vapi.start(workflowId!, {
         variableValues: {
           username: userName,
           userid: userId,
@@ -173,7 +183,6 @@ const Agent = ({
               className="rounded-full object-cover size-[120px]"
             />
             <h3>{userName}</h3>
-            <h3>{userId}</h3>
           </div>
         </div>
       </div>

@@ -14,6 +14,7 @@ interface Feedback {
 }
 
 interface Interview {
+  coverImage?: string;
   id: string;
   role: string;
   level: string;
@@ -34,12 +35,14 @@ interface CreateFeedbackParams {
 
 interface User {
   name: string;
+  image?: string;
   email: string;
   id: string;
 }
 
 interface InterviewCardProps {
   id?: string;
+  coverImage?: string;
 
   userId?: string;
   role: string;
