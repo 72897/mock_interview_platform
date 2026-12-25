@@ -6,9 +6,20 @@ Live Demo: [https://mock-interview-platform-three.vercel.app/](https://mock-inte
 
 ---
 
+## The problem it solves
+
+People prepare for interviews by reading answers. The interview itself is spoken, with follow-up questions and time pressure, and that part is almost never practised.
+
+**What users run into**
+
+- Friends are not available or do not know the topic
+- Practice with a coach is expensive
+- After a rejection there is rarely any feedback
+- Lists of questions do not fit the role or level
+
 ## 👨‍💻 Tech Stack
 
-- **Frontend:** Next.js 14 (App Router)
+- **Frontend:** Next.js 16 (App Router)
 - **Styling:** Tailwind CSS, shadcn/ui components
 - **Authentication:** Firebase Auth
 - **AI Interviewer:** Google Gemini + Vapi (Voice API)
@@ -18,13 +29,14 @@ Live Demo: [https://mock-interview-platform-three.vercel.app/](https://mock-inte
 
 **Clone the Repository**
 ```bash
-git clone https://github.com/72897/mock-interview-platform.git
-cd mock-interview-platform
+git clone https://github.com/72897/mock_interview_platform.git
+cd mock_interview_platform
 npm install
 ```
 
-**Create `.env.local` File**
-Create a file at the root called `.env.local` and add:
+**Create `.env.local`**
+
+Run `cp .env.example .env.local` and fill in the values. Never commit this file.
 ```env
 # Firebase Admin
 FIREBASE_PROJECT_ID=your_project_id
@@ -68,29 +80,6 @@ NEXT_PUBLIC_VAPI_WORKFLOW_ID=your_vapi_workflow_id
 
 ---
 
----
-
-## 🔐 Environment Variables
-
-Create a `.env.local` file at the root and add:
-
-```env
-FIREBASE_PROJECT_ID=aitern
-FIREBASE_PRIVATE_KEY="<your_private_key>"
-FIREBASE_CLIENT_EMAIL="firebase-adminsdk-xxx@aitern.iam.gserviceaccount.com"
-
-GOOGLE_GENERATIVE_AI_API_KEY="<your_google_gemini_api_key>"
-
-NEXT_PUBLIC_VAPI_WEB_TOKEN="<your_vapi_token>"
-NEXT_PUBLIC_VAPI_WORKFLOW_ID="<your_vapi_workflow_id>"
-```
-
-Make sure you replace `<your_private_key>`, `<your_google_gemini_api_key>`, etc., with your actual keys.
-
-> ⚠️ Never expose your `.env` file publicly.
-
----
-
 ## 🔧 Firebase Setup
 
 1. Go to [Firebase Console](https://console.firebase.google.com/)
@@ -113,7 +102,7 @@ Make sure you replace `<your_private_key>`, `<your_google_gemini_api_key>`, etc.
 
 ## 🤖 Google Gemini API Setup
 
-1. Go to [Google AI Studio](https://makersuite.google.com/app)
+1. Go to [Google AI Studio](https://aistudio.google.com)
 2. Create a Gemini API Key
 3. Add it to `.env.local` under `GOOGLE_GENERATIVE_AI_API_KEY`
 4. Used to generate real-time interview questions and responses
@@ -123,8 +112,8 @@ Make sure you replace `<your_private_key>`, `<your_google_gemini_api_key>`, etc.
 ## 🛠️ Running Locally
 
 ```bash
-git clone https://github.com/72897/mock-interview-platform
-cd mock-interview-platform
+git clone https://github.com/72897/mock_interview_platform
+cd mock_interview_platform
 npm install
 npm run dev
 ```
