@@ -109,16 +109,45 @@ NEXT_PUBLIC_VAPI_WORKFLOW_ID=your_vapi_workflow_id
 
 ---
 
-## 🛠️ Running Locally
+## How to run it
 
-```bash
-git clone https://github.com/72897/mock_interview_platform
-cd mock_interview_platform
-npm install
-npm run dev
-```
+1. Install [Node.js](https://nodejs.org) 22 or newer.
 
-Visit `http://localhost:3000` to see it in action.
+2. On this page, click the green **Code** button, then **Download ZIP**. Extract the ZIP file.
+
+3. Open the extracted folder. On Windows, click the address bar, type `cmd` and press Enter. A black window opens in this folder.
+
+4. Install the libraries. This is needed only once.
+
+   ```bash
+   npm install
+   ```
+
+5. Create the settings file.
+
+   Windows:
+
+   ```bat
+   copy .env.example .env.local
+   ```
+
+   Linux and Mac:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+6. Create free accounts for [Firebase](https://console.firebase.google.com), [Google Gemini](https://aistudio.google.com/apikey) and [Vapi](https://vapi.ai). Open `.env.local` with a text editor and fill in every line. Without these keys nobody can sign in.
+
+7. Start the app.
+
+   ```bash
+   npm run dev
+   ```
+
+8. Open http://localhost:3000 in your browser.
+
+To stop the app, press Ctrl + C in the black window.
 
 ---
 
